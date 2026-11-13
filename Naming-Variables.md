@@ -42,6 +42,7 @@ mscripts name 630 some-name --note "how you know"
 | `var V` | One variable's evidence: its writes, comparisons, truth tests, the commands and calls it's passed to, what it's copied into, and its rooms |
 | `name V NAME --note TEXT` | Checks the name and writes it to `variables.json` |
 | `note V TEXT` | Tracks a variable without naming it |
+| `review [REF]` | Checks the names changed since a git ref: every `path:line` in their notes, and the evidence beside each claim |
 
 The [mscripts README](https://github.com/haywirephoenix/MMUCS/blob/avalonia/tools/mscripts/README.md) has every option.
 
@@ -53,4 +54,4 @@ The [mscripts README](https://github.com/haywirephoenix/MMUCS/blob/avalonia/tool
 - **Speech:** `say-line` text often explains what a counter or flag around it is for.
 - **Starting values:** every global starts at 0 and is kept in savegames, so a counter that's only ever incremented needs no starting value.
 
-Then open a pull request with your changes to `variables.json`. The project's tests check every entry.
+Before opening a pull request, run `mscripts review`. It checks that every line a note cites exists and mentions the variable, and shows the evidence next to each note. Then open a pull request with your changes to `variables.json`. The project's tests check every entry.
