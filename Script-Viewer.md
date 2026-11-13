@@ -64,7 +64,7 @@ SCUMM and Instructions use the same offsets, so a line can be matched to its ins
 SCUMM compiles variable names away, so most of the game's variables appear as `var` and a number. MMUCS names:
 
 - **the engine's own variables**, such as `ego`, `current-room`, `have-msg` and `verb-script`, from ScummVM
-- **variables people have worked out**, such as `cutscene-depth` and `cursor-object`, from the project's variable map
+- **variables people have worked out**, such as `cutscene-depth` and `item-icon`, from the project's variable map
 
 `localN` variables are the script's own parameters and temporaries. To help name more, see [Naming Variables](Naming-Variables).
 

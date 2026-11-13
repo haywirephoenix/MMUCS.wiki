@@ -14,7 +14,7 @@ Names are collected in [`variables.json`](https://github.com/haywirephoenix/MMUC
 - **`Globals`** holds `varN` variables, and **`Bits`** holds `bitN` ones.
 - **`Note`** says how you know: where the variable is written, what it's compared with and which commands use it. Someone should be able to check the name from the note alone.
 - **An empty `Name`** tracks a variable that's still being worked out. Start its note with "Unconfirmed:" when it records a guess.
-- **Names** are lower-case kebab-case, each part starting with a letter (`cursor-object`, `timer2`), and unique. They can't look like `varN`, `localN` or `bitN`. Entries that break these rules are skipped and reported in the log.
+- **Names** are lower-case kebab-case, each part starting with a letter (`item-icon`, `timer2`), and unique. They can't look like `varN`, `localN` or `bitN`. Entries that break these rules are skipped and reported in the log.
 - **The engine's own variables** (`ego`, `current-room`, `have-msg`, …) have fixed names from ScummVM and aren't in the map.
 
 To try names without changing the repository, put entries in the same format in `%LocalAppData%/MMUCS/variables.json` (`~/.local/share/MMUCS` on Linux). MMUCS reads it on top of the built-in map when it starts.
