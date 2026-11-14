@@ -10,6 +10,6 @@
 - [Exporting](Exporting)
 
 **Contributing**
-- [Naming Variables](Naming-Variables)
+- [Naming Variables and Scripts](Naming-Variables)
 - [Building from Source](Building-from-Source)
 - [Contributing](Contributing)
