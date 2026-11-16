@@ -1,6 +1,14 @@
 ## Build and run
 
-You need the .NET 8 SDK or newer.
+You need the **.NET 10 SDK or newer**. The app targets .NET 8, but Avalonia 12's source generators need Roslyn 4.14, which ships with the .NET 10 SDK.
+
+The repo pins SDK `10.0.100` in `global.json` (`rollForward: latestMajor`), so an older SDK stops with a clear "compatible SDK not found" error. If you don't have .NET 10 yet:
+
+```bash
+curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0
+```
+
+Then build and run:
 
 ```bash
 dotnet run --project src/MMUCS.Desktop -c Release -- "path/to/COMI.LA1"
@@ -33,4 +41,4 @@ python -m unittest test_mscripts
 1. Bump `<Version>` in `Directory.Build.props` and push.
 2. On GitHub, run **Actions ▸ Release ▸ Run workflow**. Choose the branch, and leave *pre-release* ticked or untick it.
 
-The workflow builds self-contained packages for Windows, Linux and macOS (arm64 and x64), tags the commit with the version, and publishes a release. The release notes list every commit since the previous tag.
+The workflow builds self-contained packages for Windows, Linux and macOS (arm64 and x64) with the .NET 10 SDK (`10.0.x`), tags the commit with the version, and publishes a release. The release notes list every commit since the previous tag.
