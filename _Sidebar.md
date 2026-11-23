@@ -7,6 +7,7 @@
 - [Room Viewer](Room-Viewer)
 - [Costume Viewer](Costume-Viewer)
 - [Script Viewer](Script-Viewer)
+- [Media Player](Media-Player)
 - [Exporting](Exporting)
 
 **Contributing**

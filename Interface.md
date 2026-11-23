@@ -24,7 +24,7 @@ The default layout is stored in the repository as `src/MMUCS.Desktop/Layouts/lay
 | Menu | Items |
 |---|---|
 | **File** | Open…, Open Recent, Reopen last file on startup, Export…, Export room background…, Export costume cels…, Clear decode caches, Exit |
-| **Window** | A checkbox for each panel |
+| **Window** | A checkbox for each panel, Media player |
 | **Layout** | Reset to default |
 
 ## Keyboard shortcuts
@@ -35,6 +35,7 @@ On macOS, use Cmd in place of Ctrl.
 |---|---|---|
 | Anywhere | Ctrl+O | Open a game |
 | | Ctrl+E | Export… |
+| | Ctrl+M | Media player |
 | | Ctrl+F | Filter the Blocks tree |
 | | Ctrl+1 / Ctrl+2 / Ctrl+3 | Show the Room / Costume / Script viewer |
 | Blocks filter | Enter / Esc | Go to the tree / clear the filter |

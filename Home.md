@@ -6,8 +6,9 @@ It opens the game's `.LA` files and shows:
 - rooms, with their objects, hotspots, walkboxes and the costumes their scripts place
 - costumes (AKOS), with their cels, palettes and animations
 - scripts, decompiled to readable SCUMM source
+- cutscenes with their sound and subtitles, music and speech, in its media player
 
-It also exports backgrounds, objects, costume cels and scripts in bulk.
+It also exports backgrounds, objects, costume cels, scripts, room data, cutscenes, audio and fonts in bulk.
 
 ## Pages
 
@@ -19,6 +20,7 @@ It also exports backgrounds, objects, costume cels and scripts in bulk.
 | [Room Viewer](Room-Viewer) | Backgrounds, objects, costumes, hotspots and walkboxes |
 | [Costume Viewer](Costume-Viewer) | Cels, shading, palettes, chores and Play in place |
 | [Script Viewer](Script-Viewer) | Decompiled scripts, instructions, colours and variable names |
+| [Media Player](Media-Player) | Cutscenes, subtitles, music, speech and font mods |
 | [Exporting](Exporting) | The export wizard and what it writes |
 | [Naming Variables](Naming-Variables) | The variable map and the mscripts tool |
 | [Building from Source](Building-from-Source) | Building, testing and making a release |
