@@ -10,6 +10,9 @@
 - [Media Player](Media-Player)
 - [Exporting](Exporting)
 
+**Mods**
+- [Upscaled Backgrounds](Upscaled-Backgrounds)
+
 **Contributing**
 - [Naming Variables and Scripts](Naming-Variables)
 - [Building from Source](Building-from-Source)

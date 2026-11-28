@@ -22,6 +22,7 @@ It also exports backgrounds, objects, costume cels, scripts, room data, cutscene
 | [Script Viewer](Script-Viewer) | Decompiled scripts, instructions, colours and variable names |
 | [Media Player](Media-Player) | Cutscenes, subtitles, music, speech and font mods |
 | [Exporting](Exporting) | The export wizard and what it writes |
+| [Upscaled Backgrounds](Upscaled-Backgrounds) | Making a 4× backgrounds mod with ESRGAN, and sorting an upscaled set into it |
 | [Naming Variables](Naming-Variables) | The variable map and the mscripts tool |
 | [Building from Source](Building-from-Source) | Building, testing and making a release |
 | [Contributing](Contributing) | Where help is most useful |
