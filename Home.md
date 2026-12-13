@@ -35,6 +35,6 @@ It also exports backgrounds, objects, costume cels, scripts, room data, cutscene
 
 ## Scope
 
-MMUCS focuses on COMI, so it most likely won't work as expected with other SCUMM games. Adapting it to other titles is possible. It's shared early at the community's request and is not complete.
+MMUCS focuses on COMI, so it most likely won't work as expected with other SCUMM games. Adapting it to other titles is possible.
 
 The legacy Godot version is on the `godot` branch.
