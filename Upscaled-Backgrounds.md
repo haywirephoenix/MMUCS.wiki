@@ -1,28 +1,41 @@
-The **Upscaled Backgrounds** mod draws the game's rooms from 4× pictures, in full colour, in place of the 640×480 originals. The pictures are the game's own art, so the published mod ships without them. It contains the `mod.json` and a README listing every file it expects. This page covers making the pictures and sorting them into the mod.
+The **Upscaled Backgrounds** mod draws the game's rooms from 4× pictures, in full colour, in place of the 640×480 originals. The pictures are the game's own art, so the published mod ships without them: it holds the `mod.json` and a README listing every file it expects. This page covers making the pictures and getting them into the mod.
 
-There are two ways in:
+There are three ways in:
 
-- **[Make your own set](#1-make-the-pictures)** from the game's backgrounds with an upscaler such as ESRGAN.
-- **[Use a set you already have](#2-sort-them-into-the-mod).** Upscaled COMI sets are passed around with names like `1 - flKQzeB.jpg` that don't say which room is which. `mprobe backgrounds` works that out from the pictures.
+- **[Upscale in MMUCS](#1-upscale-in-mmucs).** The [Modding Tools](Modding-Tools) upscale the backgrounds straight from the game into the mod. This is the quickest way.
+- **[Upscale with your own tools](#2-upscale-with-your-own-tools),** such as a de-dither pass and then ESRGAN in chaiNNer, and sort the results into the mod.
+- **[Use a set you already have](#3-sort-a-set-into-the-mod).** Upscaled COMI sets are passed around with names like `1 - flKQzeB.jpg` that don't say which room is which. MMUCS works that out from the pictures.
 
 ## What you need
 
-- The game's resource files (`COMI.LA0` and the others beside it).
-- The **Upscaled Backgrounds** mod, from the game window's **Mods** view (**Install**). It goes in `_mods/UpscaledBackgrounds/` beside the game. Installing or updating it replaces that folder, so move your pictures out before an update.
-- To sort a set: a clone of MMUCS and the .NET 10 SDK (see [Building from Source](Building-from-Source)). `mprobe` is a command-line tool in `tools/mprobe` that isn't part of the release packages.
+- MMUCS and the game's resource files (`COMI.LA0` and the others beside it).
+- For the published mod's `mod.json` and file list: the **Upscaled Backgrounds** mod from the game window's **Mods** view. It goes in `_mods/UpscaledBackgrounds/` beside the game. You can also let the Modding Tools make the mod from scratch in the same folder.
 
-## 1. Make the pictures
+Installing or updating the published mod replaces its folder, pictures and all, so move your pictures out before an update.
+
+## 1. Upscale in MMUCS
+
+1. Open the game in MMUCS, then **Window ▸ Modding tools** (Ctrl+-) ▸ **Backgrounds**.
+2. Choose **Upscale with a model**.
+3. Pick an upscaler and model:
+   - **Real-ESRGAN**, **Real-CUGAN** or **waifu2x** run on the GPU through Vulkan. **Install** fetches the program the first time.
+   - **Built-in** offers MMUCS's own xBRZ and Trace, on the CPU, with nothing to install.
+4. Leave the scale at ×4 and the destination at **Default** (`_mods/UpscaledBackgrounds`), and press **Upscale**.
+
+It upscales each room's background and its object images (as a sprite sheet per room), then packs the mod. Rooms 73 and 76 are left as they are, since they're meant to look low-res. Anything already in the mod is skipped, so a run can stop and carry on. To try a model first, tick **Only** and upscale a few rooms. See [Modding Tools](Modding-Tools#upscaling-with-a-model) for every setting.
+
+The upscalers here don't remove the dither first (see below). If the dots bother you, use your own tools for that pass.
+
+## 2. Upscale with your own tools
 
 ### Export the backgrounds
 
-Open the game in MMUCS and choose **File ▸ Export…**. Tick **Room backgrounds** and **Room objects** (see [Exporting](Exporting)). You get one picture per room, already named the way the mod expects:
+Choose **File ▸ Export…**. Tick **Room backgrounds** and **Room objects**, and untick **As sprite sheets** so each object image is a file of its own (see [Exporting](Exporting)). You get one picture per room, already named the way the mod expects:
 
 ```
 rooms/014_fortbase/background.png
 rooms/091_credits/objects/000_credit-page-2_f0.png
 ```
-
-From a clone, `mprobe export OUT --images` writes the same files.
 
 You only need the backgrounds and a handful of full-screen objects: the credits pages, the inventory backdrop and the save/load screens. The mod's README lists all 95.
 
@@ -40,28 +53,28 @@ Tools that run these models:
 
 Things to keep to:
 
-- **Every picture must come out at exactly one scale.** A 640×480 room must be 2560×1920 at 4×. A 2× model run twice is fine. For a 2× or 8× set, pass that `--scale` below instead.
+- **Every picture must come out at exactly one scale.** A 640×480 room must be 2560×1920 at 4×. A 2× model run twice is fine.
 - **Keep the composition.** The pictures are matched to rooms by brightness, and they're drawn where the room's own pixels were. Cropping, padding or reframing breaks both.
 - **Colour changes are fine.** Matching is done in greyscale, and the game tints the picture itself when a script fades or lights the room.
 - PNG or JPEG both work.
 
-If you upscaled the exported files in place, keeping their names and folders, the `rooms/` folder already is the mod: copy it into `_mods/UpscaledBackgrounds/`. Running step 2 anyway is a good check, and it's what you need when the upscaler renamed or flattened the files.
+If you upscaled the exported files in place, keeping their names and folders, the `rooms/` folder already is the mod: copy it into `_mods/UpscaledBackgrounds/`. Sorting it in anyway (below) is a good check, and it's what you need when the upscaler renamed or flattened the files.
 
-## 2. Sort them into the mod
+## 3. Sort a set into the mod
 
-`mprobe backgrounds` reads every room from the game files and matches each picture to a room by the picture itself, not by its name. Put all the upscaled pictures in one folder (subfolders and names don't matter), then from the MMUCS clone:
+MMUCS reads every room from the game files and matches each picture to a room by the picture itself, not by its name. Put all the upscaled pictures in one folder (subfolders and names don't matter), then:
+
+1. In **Modding tools ▸ Backgrounds**, choose **I have my own upscaled images**.
+2. **Source:** the folder of pictures. **Scale:** 4. **Destination:** **Default**, or the mod's folder.
+3. Press **Match**. This writes nothing. Each line gives a picture, where it goes, its score (1.000 is a perfect match) and details such as the runner-up room. Look for low scores and close runner-ups.
+4. When it looks right, press **Write mod**. Leave **Pack the mod when done** ticked.
+
+From a clone of MMUCS, `mprobe backgrounds` does the same (see [Building from Source](Building-from-Source)):
 
 ```bash
 dotnet run --project tools/mprobe -c Release -- --game /path/to/COMI/COMI.LA0 backgrounds /path/to/upscaled --scale 4
-```
-
-This only prints the matches and writes nothing. Each line gives a picture's room, its score (1.0 is a perfect match), its place in the room and the runner-up room. Look for low scores and odd runner-ups. When it looks right, write the mod:
-
-```bash
 dotnet run --project tools/mprobe -c Release -- backgrounds /path/to/upscaled --scale 4 --out /path/to/COMI/_mods/UpscaledBackgrounds
 ```
-
-(mprobe remembers the game after the first `--game`, so you can leave it out from then on.)
 
 ### What it does with the pictures
 
@@ -74,21 +87,13 @@ dotnet run --project tools/mprobe -c Release -- backgrounds /path/to/upscaled --
 
 A complete 95-picture set gave 84 room backgrounds, 11 object images and nothing in `_unplaced`.
 
-## 3. Check it and play
+## 4. Check it and play
 
-```bash
-dotnet run --project tools/mprobe -c Release -- mods
-```
+- **Modding tools ▸ Check mods** lists the hi-res backgrounds and object images by room, and flags any file whose name matches no room or object, or whose size is wrong for the scale.
+- **Modding tools ▸ Pack** packs the mod if you didn't tick **Pack the mod when done**, so rooms open faster. It's worth doing for a set copied in by hand too.
+- Open the [game window](Game-Window), turn the mod on in **Mods**, and play. The Room Viewer's **Mod images** toggle shows the pictures too (see [Room Viewer](Room-Viewer)).
 
-This lists the hi-res backgrounds and object images by room, and flags any file whose name matches no room or object.
-
-```bash
-dotnet run --project tools/mprobe -c Release -- boot --boot 14 --png out.png
-```
-
-This draws room 14 the way the game window does, and says whether the hi-res background is drawn as made or tinted.
-
-Then open the game window, turn the mod on in **Mods**, and play. The Room Viewer's **Mod images** toggle shows the pictures too (see [Room Viewer](Room-Viewer)).
+A 4× set is large. For a 1080p screen, the Pack tool's **Copy at** ×2 makes a copy a quarter the size that reads four times faster, and switches the 4× mod off (see [Modding Tools](Modding-Tools#copies-at-a-lower-scale)).
 
 ## How the game draws them
 
@@ -96,4 +101,4 @@ Then open the game window, turn the mod on in **Mods**, and play. The Room Viewe
 - **Every file is optional.** A room without a `background.png` is drawn as the game draws it, so a partial set works.
 - **Object images go at the object's place.** A `<name>.meta.json` beside one, with `{ "x": …, "y": … }` in game pixels, puts it elsewhere.
 - **Fades and lighting:** when a script changes the room's colours, the picture is tinted by how the colours under it changed. It's left untouched when they haven't changed.
-- **Not covered yet:** characters and other costumes are still drawn at the game's resolution.
+- **Characters and icons** are separate mods. Modding Tools ▸ **Actors** and **Icons** upscale them the same way (see [Mods](Mods#hi-res-mods)).
