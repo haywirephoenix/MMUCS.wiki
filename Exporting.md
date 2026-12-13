@@ -6,6 +6,7 @@
    - **Room backgrounds**, optionally in every palette (`background_pal0.png`, `pal1`, …)
    - **Room objects**, every frame
    - **Costumes**, every cel
+   - **As sprite sheets** (on by default): each costume's cels, and each room's object frames, in one `sheet.png` instead of a PNG apiece. See [Sprite sheets](#sprite-sheets).
    - **Scripts**, as decompiled SCUMM source, optionally with byte offsets in the left margin
    - **Room data**: objects, walkboxes and costumes as JSON, for `tools/mroom`
    - **Cutscenes**: every distinct frame of each `.san` video, its sound and its subtitles
@@ -46,7 +47,35 @@ font/0000/font.json
 font/0000/glyph/0065.png
 ```
 
+With sprite sheets on, `objects/` and each costume's folder hold `sheet.png` and `sheet.sheet.json` in place of the PNGs above.
+
 Rooms that appear in more than one file, such as copies on both discs, get the file's name added to their image folder.
+
+## Images
+
+- **Object images** are exported in the palette the game shows them in. Most are in the room's palette 0, but some appear only after a script switches palettes: Stan's desk and paper in his office, or the credits' pages.
+- **Costume cels** are exported in the colours of the room the game shows them in, which isn't always the room whose file holds the costume.
+- **Black** in a costume (the palette's colour 0) is exported opaque, so black outlines come out whole.
+
+The black was fixed in 2.9.1 and the object palettes in 2.9.2. Art upscaled from an earlier export can have gaps in black outlines or the wrong colours; the [Modding Tools](Modding-Tools#packs-made-from-an-older-export)' Pack tool finds it, and the upscaler redoes it.
+
+## Sprite sheets
+
+An upscaler does better when it sees a costume's cels together, since they're drawn alike from cel to cel. So by default the export puts them on sprite sheets:
+
+- **A costume's cels** are laid out on a grid, each in a cell of one size with the cels' origins lined up, so a walk reads as a strip. When that would leave the cells mostly empty, they're packed in rows instead.
+- **A room's object frames** are packed in rows.
+- **Each image** has 4 see-through pixels round it, so one doesn't bleed into the next when upscaled. Those pixels take the colours of the image's edges, for an upscaler that upscales the alpha separately.
+- **A sheet** is at most 1024 pixels a side, with sides a multiple of 8. More images go on further pages: `sheet_p1.png`, and so on.
+
+Beside each sheet, `sheet.sheet.json` says where each image is and which file of a mod it is:
+
+```json
+{ "version": 1, "kind": "costume", "width": 512, "height": 384,
+  "frames": [ { "file": "rooms/009_cannon/costumes/akos_00BE5A10/cel_000.png", "x": 4, "y": 4, "w": 41, "h": 92 } ] }
+```
+
+An upscaled sheet goes into a [mod](Mods#sprite-sheets) as it is, with its `.sheet.json`, at any whole-number scale, so there's no need to cut it up. Untick **As sprite sheets** for a PNG per image.
 
 ## Room data
 
