@@ -26,6 +26,7 @@ It also exports backgrounds, objects, costume cels, scripts, room data, cutscene
 | [Game Window](Game-Window) | Playing the game, MMUCS Player, its options and the debug console |
 | [Mods](Mods) | Installing mods, and how music, hi-res, widescreen and other mods are made |
 | [Modding Tools](Modding-Tools) | Upscaling the game into a hi-res mod, packing and checking mods |
+| [Publishing Mods](Publishing-Mods) | Sharing a mod without the game's art, and running a mods repository |
 | [Exporting](Exporting) | The export wizard and what it writes |
 | [Naming Variables](Naming-Variables) | The variable map and the mscripts tool |
 | [Building from Source](Building-from-Source) | Building, testing and making a release |

@@ -11,6 +11,7 @@
 - [Game Window](Game-Window)
 - [Mods](Mods)
 - [Modding Tools](Modding-Tools)
+- [Publishing Mods](Publishing-Mods)
 - [Exporting](Exporting)
 
 **Contributing**
