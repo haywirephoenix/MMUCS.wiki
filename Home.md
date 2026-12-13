@@ -24,6 +24,7 @@ It also exports backgrounds, objects, costume cels, scripts, room data, cutscene
 | [Script Viewer](Script-Viewer) | Decompiled scripts, instructions, colours and variable names |
 | [Media Player](Media-Player) | Cutscenes, subtitles, music, speech and font mods |
 | [Game Window](Game-Window) | Playing the game, MMUCS Player, its options and the debug console |
+| [Mods](Mods) | Installing mods, and how music, hi-res, widescreen and other mods are made |
 | [Exporting](Exporting) | The export wizard and what it writes |
 | [Naming Variables](Naming-Variables) | The variable map and the mscripts tool |
 | [Building from Source](Building-from-Source) | Building, testing and making a release |

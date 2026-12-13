@@ -9,6 +9,7 @@
 - [Script Viewer](Script-Viewer)
 - [Media Player](Media-Player)
 - [Game Window](Game-Window)
+- [Mods](Mods)
 - [Exporting](Exporting)
 
 **Contributing**
