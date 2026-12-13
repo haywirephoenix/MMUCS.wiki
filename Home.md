@@ -1,4 +1,4 @@
-MMUCS (Modular Media Unpacker Content Studio) is a desktop tool for exploring, viewing and exporting the data of SCUMM v8 games. It was built for **The Curse of Monkey Island** (COMI) and is tested only with it.
+MMUCS (Modular Media Unpacker Content Studio) is a SCUMM v8 content explorer, engine and modding toolkit: it explores and exports the data of SCUMM v8 games, plays them in its own engine, and upscales and mods them. It was built for **The Curse of Monkey Island** (COMI) and is tested only with it.
 
 It opens the game's `.LA` files and shows:
 
