@@ -6,7 +6,7 @@ A mod is shared without the game's art or music, so that players use their own c
 
 - **Palette mods** become overlays: each picture keeps only the pixels you drew, and is drawn over the player's own game.
 - **Music mods** keep their `mod.json` and an empty `music/` folder. Players add their own soundtrack files.
-- **Hi-res mods** keep their `mod.json` and folders but none of their pictures, since an upscale is the game's art all through. Share how you made them instead: which upscaler and model, and the [Modding Tools](Modding-Tools) settings. Players can then make the same mod themselves.
+- **Hi-res mods** keep their `mod.json` and folders but none of their pictures or image packs, since an upscale is the game's art all through. Share how you made them instead: which upscaler and model, and the [Modding Tools](Modding-Tools) settings. Players can then make the same mod themselves.
 
 `mprobe mods --strip` does this. mprobe isn't in the release packages, so run it from MMUCS's source (see [Building from Source](Building-from-Source)):
 
@@ -19,6 +19,8 @@ dotnet run --project tools/mprobe -c Release -- mods --strip WideScreenMod --out
 - Each overlay is drawn again and checked against the mod as it was. Any difference is reported, and the run fails.
 - A picture where little matches the game's is flagged as **a repaint, or the game's art moved**. The tool can't tell these apart, so check it's your own work before publishing it.
 - Every folder is kept, even an empty one, so the copy shows players where their files go.
+- Image packs (`images.mmpack`) are always left out. To share a packed palette mod, unpack it first (Modding Tools ▸ Pack ▸ **Unpack**) so its images become overlays.
+- Lower-scale copies, such as a `_2x` mod, aren't worth sharing: players make their own with the Pack tool.
 
 To start a costume cel mod with every costume's folder ready to fill, `mprobe mods --layout DIR` writes `rooms/<room>/costumes/akos_<offset>/` into DIR for each costume, each with a `.gitkeep`.
 
@@ -76,10 +78,10 @@ The Mods view offers an update only when a mod's version is newer than the one i
 | Option | What it does |
 |---|---|
 | `--dry-run` | Says what would happen and changes nothing |
-| `--allow-pictures` | Publishes (or imports) PNGs and JPEGs. Check they're your own work. |
+| `--allow-pictures` | Publishes (or imports) pictures: PNG, JPEG, WebP, BMP, SVG cels and image packs. Check they're your own work. |
 | `--no-push` | Commits, but doesn't push |
 | `--no-wait` | Doesn't wait for Pages to serve the new list |
-| `--force` | Repacks a changed mod without a raised version. The Mods view then offers no update for it. |
+| `--force` | Replaces a changed mod at its version, without raising it. The Mods view then offers no update for it, which suits a change such as a description: an update replaces the player's mod folder, and with it any pictures they put there. Mods that haven't changed are left alone. |
 | `--prune` | Takes mods that no longer have a folder under `mods/` out of `mods.json` |
 | `-m MESSAGE` | The commit message. By default it's `mods: <id> <version>, …`. |
 
