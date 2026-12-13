@@ -8,6 +8,7 @@
 - [Costume Viewer](Costume-Viewer)
 - [Script Viewer](Script-Viewer)
 - [Media Player](Media-Player)
+- [Game Window](Game-Window)
 - [Exporting](Exporting)
 
 **Contributing**

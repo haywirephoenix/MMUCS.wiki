@@ -8,6 +8,8 @@ It opens the game's `.LA` files and shows:
 - scripts, decompiled to readable SCUMM source
 - cutscenes with their sound and subtitles, music and speech, in its media player
 
+It also plays the game, with its music, speech and saves, and with mods such as hi-res art and a FLAC soundtrack.
+
 It also exports backgrounds, objects, costume cels, scripts, room data, cutscenes, audio and fonts in bulk.
 
 ## Pages
@@ -21,6 +23,7 @@ It also exports backgrounds, objects, costume cels, scripts, room data, cutscene
 | [Costume Viewer](Costume-Viewer) | Cels, shading, palettes, chores and Play in place |
 | [Script Viewer](Script-Viewer) | Decompiled scripts, instructions, colours and variable names |
 | [Media Player](Media-Player) | Cutscenes, subtitles, music, speech and font mods |
+| [Game Window](Game-Window) | Playing the game, MMUCS Player, its options and the debug console |
 | [Exporting](Exporting) | The export wizard and what it writes |
 | [Naming Variables](Naming-Variables) | The variable map and the mscripts tool |
 | [Building from Source](Building-from-Source) | Building, testing and making a release |
