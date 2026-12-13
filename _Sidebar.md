@@ -9,13 +9,13 @@
 - [Script Viewer](Script-Viewer)
 - [Media Player](Media-Player)
 - [Game Window](Game-Window)
-- [Mods](Mods)
-- [Modding Tools](Modding-Tools)
-- [Publishing Mods](Publishing-Mods)
 - [Exporting](Exporting)
 
 **Mods**
+- [Mods](Mods)
+- [Modding Tools](Modding-Tools)
 - [Upscaled Backgrounds](Upscaled-Backgrounds)
+- [Publishing Mods](Publishing-Mods)
 
 **Contributing**
 - [Naming Variables and Scripts](Naming-Variables)

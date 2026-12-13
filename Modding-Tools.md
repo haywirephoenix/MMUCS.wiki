@@ -58,6 +58,8 @@ MMUCS handles see-through pixels itself: a picture with transparency goes throug
 
 Backgrounds and Actors can also take art you upscaled yourself, in any program. Choose **I have my own upscaled images** (or **cels**).
 
+For a step-by-step guide to making a backgrounds set with ESRGAN and sorting one into a mod, see [Upscaled Backgrounds](Upscaled-Backgrounds).
+
 1. **Source:** the folder of upscaled images.
 2. **Scale:** how much larger they are than the game's.
 3. **Destination:** the mod to write.
