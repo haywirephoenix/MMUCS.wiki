@@ -1,4 +1,4 @@
-**Window ▸ Media player** (Ctrl+M) plays the game's cutscenes, music and speech with MMUCS's own decoders and mixer, the same pieces the game runner will use. It reads the `.san` and `.bun` files in the game's `resource` folder, so open the game (`COMI.LA0`) first.
+**Window ▸ Media player** (Ctrl+9) plays the game's cutscenes, music and speech with MMUCS's own decoders and mixer, the same pieces the [game window](Game-Window) uses. It reads the `.san` and `.bun` files in the game's `resource` folder, so open the game (`COMI.LA0`) first.
 
 ## The library
 

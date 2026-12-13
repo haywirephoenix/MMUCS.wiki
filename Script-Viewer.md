@@ -43,7 +43,7 @@ This is from room 9 (cannon), Local script 2006, where Wally waits out any cutsc
 - **`override  // skip to L01A3`** marks where a cutscene continues if the player skips it.
 - In **Instructions**, `→ 01A3` is a jump's target.
 
-SCUMM and Instructions use the same offsets, so a line can be matched to its instructions by its number. To find a line's bytes in the Hex panel, add 8 to its offset.
+SCUMM and Instructions use the same offsets, so a line can be matched to its instructions by its number. To find a line's bytes in the Inspector's Hex section, add 8 to its offset.
 
 ## Colours
 
